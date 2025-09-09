@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="applicable-device" content="mobile">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, user-scalable=0, maximum-scale=1, minimum-scale=1,viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>演示</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const resize = () => {
+      let width = document.documentElement.clientWidth;
+      document.documentElement.style.fontSize = 100 * (width / 1080) + "px";
+    };
+    window.onresize = resize;
+    resize();
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    html,
+    body,
+    #app {
+      width: 100%;
+      height: 100%;
+    }
+
+    .item {
+      position: absolute;
+      width: 200px;
+      resize: horizontal;
+      overflow: hidden;
+      font-size: 0;
+    }
+
+    .item img {
+      width: 100%;
+    }
+
+    .contanier {
+      position: relative;
+      background: url("https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/a.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div style="width: 10.8rem; height: 100%">
+      <div class="contanier" style="width: 100%; height: 100%">
+        <div v-for="(item,i) in desginData.items" :key="i" :index="i" class="item" :style="{
+            left: item.contanier.left / 100 + 'rem',
+            top: item.contanier.top / 100 + 'rem',
+            width: item.contanier.width  / 100 + 'rem',
+            height: item.contanier.height / 100 + 'rem',
+            zIndex: item.contanier.zIndex ,
+            transform: item.contanier.transform || 'scale(1)',
+          }">
+          <img v-bind="item.setting" draggable="false" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./dist/index.js"></script>
+  <script>
+    Vue.createApp({
+      data() {
+        return {
+          desginData: {
+            items: [
+              {
+                type: "image",
+                name: "文案1",
+                contanier: {
+                  left: 150,
+                  top: 116,
+                  width: 816,
+                  height: 58,
+                  transform: "scale(1)",
+                  vertical: "topScale",
+                  scaleType: "zoomOut",
+                },
+                setting: {
+                  src: "https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/b.png",
+                },
+              },
+              {
+                type: "image",
+                name: "文案2",
+                contanier: {
+                  left: 120,
+                  top: 239,
+                  width: 870,
+                  height: 237,
+                  transform: "scale(1)",
+                  vertical: "topScale",
+                  scaleType: "zoomOut",
+                  zIndex: 2,
+                },
+                setting: {
+                  src: "https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/c.png",
+                },
+              },
+              {
+                type: "image",
+                name: "汽车",
+                contanier: {
+                  left: -162,
+                  top: 581,
+                  width: 927,
+                  height: 485,
+                  transform: "scale(1)",
+                  vertical: "middle",
+                  horizontal: "center",
+                  scaleType: "zoomIn",
+                  zIndex: 1,
+                },
+                setting: {
+                  src: "https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/d.png",
+                },
+              },
+              {
+                type: "image",
+                name: "文案3",
+                contanier: {
+                  left: 114,
+                  top: 1013,
+                  width: 147,
+                  height: 698,
+                  transform: "scale(1)",
+                  vertical: "bottom",
+                  horizontal: "center",
+                  scaleType: "zoomOut",
+                  zIndex: 1,
+                },
+                setting: {
+                  src: "https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/f.png",
+                },
+              },
+
+              {
+                type: "image",
+                contanier: {
+                  name: "女孩",
+                  left: 279,
+                  top: 924,
+                  width: 765,
+                  height: 995,
+                  transform: "scale(1)",
+                  vertical: "bottom",
+                  horizontal: "center",
+                  scaleType: "zoomOut",
+                  zIndex: 1,
+                },
+                setting: {
+                  src: "https://636c-cloudbase-9g52ks1b1d834b1a-1364764776.tcb.qcloud.la/tmp/autoLossAapterLayout/e.png",
+                },
+              },
+            ],
+          },
+        };
+      },
+      methods: {
+        layout() {
+          this.$nextTick(() => {
+            document.querySelectorAll(".item").forEach((item) => {
+              elementScaleByLayout(
+                item,
+                this.desginData.items[item.getAttribute("index")].contanier
+              );
+            });
+          });
+        },
+      },
+      mounted() {
+        this.layout();
+        this.$nextTick(() => {
+          window.addEventListener("resize", this.layout);
+        });
+      },
+    }).mount("#app");
+  </script>
+</body>
+
+</html>
